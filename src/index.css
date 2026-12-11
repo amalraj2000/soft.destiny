@@ -168,3 +168,7 @@ html.lenis, html.lenis body { height: auto; }
 .dark .shadow-\[0_20px_40px_\#2b142614\] { box-shadow: 0 20px 40px rgb(0 0 0 / .4); }
 .dark .bg-plum\/10 { background-color: rgb(244 238 242 / 0.1); }
 .dark .bg-tint.rounded-sm { background-color: #3a2234; }
+
+/* Dark mode turns plum text light; keep dark text on lime / WhatsApp-green surfaces. */
+.dark .bg-lime.text-plum,
+.dark .bg-\[\#25D366\].text-plum { color: #2b1426; }

@@ -25,7 +25,7 @@ export default function Contact() {
                 {rows.map(({ icon: I, label, value, href }) => (
                   <li key={label} className="flex gap-3">
                     <I size={18} className="mt-0.5 shrink-0 text-brand-500" />
-                    <div className="min-w-0"><p className="text-xs uppercase tracking-wider text-slate-500">{label}</p>
+                    <div className="min-w-0"><p className="text-xs uppercase tracking-wider text-[#a794a1]">{label}</p>
                       {href ? <a href={href} className="break-all text-white hover:underline" {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{value}</a> : <p className="text-white">{value}</p>}
                     </div>
                   </li>
