@@ -17,5 +17,5 @@ export default function ScrollProgress() {
     window.addEventListener('resize', onScroll)
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf) }
   }, [])
-  return <div ref={bar} aria-hidden className="fixed inset-x-0 top-0 z-[70] h-0.5 origin-left scale-x-0 bg-gradient-to-r from-brand-600 via-violet-500 to-cyan-400" />
+  return <div ref={bar} aria-hidden className="fixed inset-x-0 top-0 z-[70] h-0.5 origin-left scale-x-0 bg-gradient-to-r from-brand-600 via-brand-500 to-lime" />
 }

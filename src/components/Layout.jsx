@@ -1,10 +1,12 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 import Lenis from 'lenis'
 import Loader from './Loader.jsx'
+import RouteLoader from './RouteLoader.jsx'
 import Cursor from './Cursor.jsx'
+import WhatsAppButton from './WhatsAppButton.jsx'
 import { gsap, ScrollTrigger, reduced, onIntroDone, introIsDone } from '../lib/motion.js'
 import ScrollProgress from './ScrollProgress.jsx'
 
@@ -32,9 +34,10 @@ export default function Layout() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
       <Loader />
       <Cursor />
+      <WhatsAppButton />
       <ScrollProgress />
       <Navbar />
-      <main id="main" className="flex-1"><Outlet /></main>
+      <main id="main" className="flex-1"><Suspense fallback={<RouteLoader />}><Outlet /></Suspense></main>
       <Footer />
     </div>
   )

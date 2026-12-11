@@ -35,7 +35,7 @@ export default function CostCalculator() {
 
         {type !== 'webapp' && (
           <label className="block text-sm font-semibold text-slate-800">Number of pages: <span className="text-brand-600">{pages}</span>
-            <input type="range" min="1" max="20" value={pages} onChange={(e) => setPages(+e.target.value)} className="mt-2 w-full accent-indigo-600" />
+            <input type="range" min="1" max="20" value={pages} onChange={(e) => setPages(+e.target.value)} className="mt-2 w-full accent-brand-600" />
           </label>
         )}
 
@@ -44,11 +44,11 @@ export default function CostCalculator() {
           <div className="mt-2 space-y-2">
             {pricing.addons.map((a) => (
               <label key={a.id} className="flex cursor-pointer items-center gap-3 text-sm text-slate-700">
-                <input type="checkbox" checked={addons.includes(a.id)} onChange={() => toggle(a.id)} className="h-4 w-4 accent-indigo-600" />{a.label}
+                <input type="checkbox" checked={addons.includes(a.id)} onChange={() => toggle(a.id)} className="h-4 w-4 accent-brand-600" />{a.label}
               </label>
             ))}
             <label className="flex cursor-pointer items-center gap-3 text-sm text-slate-700">
-              <input type="checkbox" checked={rush} onChange={(e) => setRush(e.target.checked)} className="h-4 w-4 accent-indigo-600" />Need it fast (priority delivery)
+              <input type="checkbox" checked={rush} onChange={(e) => setRush(e.target.checked)} className="h-4 w-4 accent-brand-600" />Need it fast (priority delivery)
             </label>
           </div>
         </fieldset>

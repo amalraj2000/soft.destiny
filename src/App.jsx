@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
+import RouteLoader from './components/RouteLoader.jsx'
 
 // Route-level code splitting keeps the initial bundle small.
 const Home = lazy(() => import('./pages/Home.jsx'))
@@ -12,7 +13,7 @@ const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 export default function App() {
   return (
-    <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+    <Suspense fallback={<RouteLoader />}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />

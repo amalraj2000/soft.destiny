@@ -16,7 +16,7 @@ export default function ThemeToggle() {
 
   return (
     <button onClick={toggle} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="rounded-md p-2 text-slate-600 transition hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+      className="rounded-md p-2 text-[#c9bbc4] transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-lime">
       {dark ? <Sun size={20} /> : <Moon size={20} />}
     </button>
   )

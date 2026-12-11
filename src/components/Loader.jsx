@@ -24,9 +24,9 @@ export default function Loader() {
   return (
     <div ref={root} aria-hidden className="fixed inset-0 z-[300] grid place-items-center bg-brand-900 text-white">
       <div className="ld-inner flex flex-col items-center gap-5">
-        <img src="/logo-mark.png" alt="" className="ld-mark h-16 w-auto" />
+        <img src="/logo-mark.webp" alt="" className="ld-mark h-16 w-auto" />
         <p className="ld-name flex overflow-hidden pb-1 text-3xl font-semibold tracking-tight">
-          <span className="text-sky-300">soft</span><span className="font-bold">Destiny</span>
+          <span className="text-lime">soft</span><span className="font-bold">Destiny</span>
         </p>
         <p className="ld-count font-mono text-sm tabular-nums text-brand-100/70">0</p>
       </div>

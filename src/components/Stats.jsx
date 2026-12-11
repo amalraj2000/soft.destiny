@@ -14,12 +14,12 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section className="border-y border-slate-200 bg-white py-10 sm:py-12">
-      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 text-center sm:px-6 lg:grid-cols-4">
+    <section className="border-b border-plum/10 bg-tint py-10 sm:py-14">
+      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 text-center sm:px-6 lg:grid-cols-4">
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 100}>
-            <dt className="text-3xl font-extrabold text-brand-600 sm:text-4xl"><CountUp to={s.value} suffix={s.suffix} /></dt>
-            <dd className="mt-1 text-sm text-slate-600">{s.label}</dd>
+            <dt className="font-display text-6xl font-black leading-none text-plum sm:text-7xl"><CountUp to={s.value} suffix={s.suffix} /></dt>
+            <dd className="mt-2 font-mono text-xs uppercase tracking-[.14em] text-slate-600">{s.label}</dd>
           </Reveal>
         ))}
       </dl>

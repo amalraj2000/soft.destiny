@@ -28,3 +28,13 @@ export const process = [
 ]
 
 export const projectTypes = ['Business website', 'E-commerce store', 'Custom web app', 'Not sure yet']
+
+export const faqs = [
+  { q: 'How long does a website take?', a: 'It depends on the scope. A business website is usually ready much sooner than an online store or a custom web app. We agree a clear timeline with you before any work starts, and we build and deploy quickly.' },
+  { q: 'How much will it cost?', a: 'We keep pricing fair and affordable, and you get a clear project estimate after a free consultation, so there are no surprises. For a quick ballpark, try our free cost calculator on the Tools page.' },
+  { q: 'Will my website work on mobile phones?', a: 'Yes. Every site we build is responsive and tested on phones, tablets and desktops, because most of your customers will visit from a phone.' },
+  { q: 'Do you help with domain and hosting?', a: 'Yes. We deploy your site on fast, modern hosting and help you connect your domain, so you do not have to figure out the technical side.' },
+  { q: 'Do you offer support after launch?', a: 'Yes. Launch is not the end: we provide training and ongoing support as your business grows, and we can add features whenever you need them.' },
+  { q: 'Which technologies do you use?', a: 'React, Next.js, Node.js, Laravel and PHP, chosen to suit your project. You get clean, well-documented code that is easy to maintain.' },
+  { q: 'How do I get started?', a: 'Send us a short message through the contact form, or message us on WhatsApp. We reply within one business day with next steps.' },
+]

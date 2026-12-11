@@ -7,18 +7,18 @@ export const works = [
     url: 'https://ente-cart-kerala.vercel.app/',
     summary: "Kerala's friendly online store — handpicked products delivered to the customer's doorstep.",
     tech: ['Next.js', 'React', 'Vercel'],
-    image: '/works/entecart-kerala.jpg',
+    image: '/works/entecart-kerala.webp',
     imageShape: 'wide',
     screens: {
       mobile: [
-        { src: '/works/entecart/m-home.jpg', caption: 'Storefront home' },
-        { src: '/works/entecart/m-product.jpg', caption: 'Product page' },
-        { src: '/works/entecart/m-admin.jpg', caption: 'Admin dashboard' },
+        { src: '/works/entecart/m-home.webp', caption: 'Storefront home' },
+        { src: '/works/entecart/m-product.webp', caption: 'Product page' },
+        { src: '/works/entecart/m-admin.webp', caption: 'Admin dashboard' },
       ],
       desktop: [
-        { src: '/works/entecart/d-home.jpg', caption: 'Storefront home' },
-        { src: '/works/entecart/d-product.jpg', caption: 'Product page' },
-        { src: '/works/entecart/d-admin.jpg', caption: 'Admin dashboard' },
+        { src: '/works/entecart/d-home.webp', caption: 'Storefront home' },
+        { src: '/works/entecart/d-product.webp', caption: 'Product page' },
+        { src: '/works/entecart/d-admin.webp', caption: 'Admin dashboard' },
       ],
     },
     gradient: 'from-white to-slate-50',
@@ -41,8 +41,8 @@ export const works = [
     image: '/works/localconvert.svg',
     imageShape: 'square',
     screens: {
-      mobile: [{ src: '/works/localconvert/m-home.jpg', caption: 'Home' }],
-      desktop: [{ src: '/works/localconvert/d-home.jpg', caption: 'Home' }],
+      mobile: [{ src: '/works/localconvert/m-home.webp', caption: 'Home' }],
+      desktop: [{ src: '/works/localconvert/d-home.webp', caption: 'Home' }],
     },
     gradient: 'from-slate-50 to-sky-100',
     highlights: [
@@ -61,17 +61,17 @@ export const works = [
     url: 'https://rentmanagementsystem.vercel.app/',
     summary: 'Run a PG or rental property in one place — tenants, rooms and beds, rent, expenses and announcements.',
     tech: ['React', 'Web App', 'Vercel'],
-    image: '/works/rent/logo.png',
+    image: '/works/rent/logo.webp',
     imageShape: 'square',
     gradient: 'from-teal-50 to-emerald-100',
     screens: {
       mobile: [
-        { src: '/works/rent/m-home.jpg', caption: 'Landing page' },
-        { src: '/works/rent/m-tenants.jpg', caption: 'Tenants' },
+        { src: '/works/rent/m-home.webp', caption: 'Landing page' },
+        { src: '/works/rent/m-tenants.webp', caption: 'Tenants' },
       ],
       desktop: [
-        { src: '/works/rent/d-home.jpg', caption: 'Landing page' },
-        { src: '/works/rent/d-tenants.jpg', caption: 'Tenants' },
+        { src: '/works/rent/d-home.webp', caption: 'Landing page' },
+        { src: '/works/rent/d-tenants.webp', caption: 'Tenants' },
       ],
     },
     highlights: [

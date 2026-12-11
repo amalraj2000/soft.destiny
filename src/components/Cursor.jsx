@@ -31,6 +31,7 @@ export default function Cursor() {
   useEffect(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || reduced()) return
     const el = ref.current
+    el.style.visibility = 'visible' // hidden by CSS until the follower is actually running
     // Festive icons sit just below-right of the pointer; the plain dot is centred on it.
     gsap.set(el, { xPercent: season ? 0 : -50, yPercent: season ? 0 : -50, scale: 0 })
     const qx = gsap.quickTo(el, 'x', { duration: 0.45, ease: 'power3.out' })

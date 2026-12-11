@@ -43,12 +43,12 @@ export default function PasswordGenerator() {
         <button onClick={copy} aria-label="Copy password" className="rounded-md p-2 text-slate-600 hover:text-brand-600">{copied ? <Check size={18} /> : <Copy size={18} />}</button>
       </div>
       <label className="mt-5 block text-sm font-semibold text-slate-800">Length: <span className="text-brand-600">{length}</span>
-        <input type="range" min="8" max="48" value={length} onChange={(e) => { const l = +e.target.value; setLength(l); make(l) }} className="mt-2 w-full accent-indigo-600" />
+        <input type="range" min="8" max="48" value={length} onChange={(e) => { const l = +e.target.value; setLength(l); make(l) }} className="mt-2 w-full accent-brand-600" />
       </label>
       <div className="mt-4 grid grid-cols-2 gap-2 text-sm text-slate-700">
         {[['lower', 'Lowercase'], ['upper', 'Uppercase'], ['digits', 'Numbers'], ['symbols', 'Symbols']].map(([k, label]) => (
           <label key={k} className="flex cursor-pointer items-center gap-2">
-            <input type="checkbox" checked={opts[k]} className="h-4 w-4 accent-indigo-600"
+            <input type="checkbox" checked={opts[k]} className="h-4 w-4 accent-brand-600"
               onChange={(e) => { const o = { ...opts, [k]: e.target.checked }; setOpts(o); make(length, o) }} />{label}
           </label>
         ))}

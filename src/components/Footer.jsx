@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap, reduced } from '../lib/motion.js'
-import { MapPin, Mail } from 'lucide-react'
+import { MapPin, Mail, Phone } from 'lucide-react'
 import Logo from './Logo.jsx'
 import { site, navLinks } from '../data/site.js'
 
@@ -21,32 +21,33 @@ export default function Footer() {
     return () => ctx.revert()
   }, [])
   return (
-    <footer ref={root} className="overflow-hidden bg-slate-950 text-slate-400">
+    <footer ref={root} className="overflow-hidden bg-deep text-[#a794a1]">
       <div className="mx-auto grid max-w-6xl 2xl:max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 sm:py-14 lg:grid-cols-3">
         <div>
-          <Logo light />
-          <p className="mt-2 text-sm font-medium text-sky-300">{site.tagline}</p>
+          <Logo />
+          <p className="mt-2 text-sm font-medium text-lime">{site.tagline}</p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
             softDestiny builds affordable, fast-to-deploy websites and web applications that help your business run and grow — from Kerala to the world.
           </p>
           <p className="mt-3 flex items-center gap-2 text-sm"><MapPin size={16} className="text-brand-500" /> Proudly based in {site.location}</p>
         </div>
         <div>
-          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Quick links</h3>
+          <h3 className="mb-4 font-mono text-xs font-medium uppercase tracking-[.16em] text-lime">Quick links</h3>
           <ul className="space-y-2 text-sm">
             {navLinks.map((l) => <li key={l.to}><Link to={l.to} className="transition hover:text-white">{l.label}</Link></li>)}
           </ul>
         </div>
         <div>
-          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Contact</h3>
+          <h3 className="mb-4 font-mono text-xs font-medium uppercase tracking-[.16em] text-lime">Contact</h3>
           <ul className="space-y-3 text-sm">
             <li className="flex items-center gap-2"><MapPin size={16} className="text-brand-500" />{site.location}</li>
+            <li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-brand-500" /><a href={site.phoneHref} className="transition hover:text-white">{site.phone}</a></li>
             <li className="flex items-center gap-2"><Mail size={16} className="shrink-0 text-brand-500" /><a href={`mailto:${site.email}`} className="break-all transition hover:text-white">{site.email}</a></li>
           </ul>
           <div className="mt-5 flex gap-3">
             {Object.entries(site.social).map(([name, href]) => (
               <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`softDestiny on ${name}`}
-                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-slate-300 transition hover:-translate-y-0.5 hover:bg-brand-600 hover:text-white">
+                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-slate-300 transition hover:-translate-y-0.5 hover:bg-lime hover:text-plum">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">{icons[name]}</svg>
               </a>
             ))}

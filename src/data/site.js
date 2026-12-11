@@ -4,10 +4,14 @@ export const site = {
   tagline: 'Innovative Software Solutions',
   location: 'Kozhikode, Kerala, India',
   email: 'softdestiny640@gmail.com',
+  // WhatsApp number with country code, digits only (e.g. '919876543210'). Leave '' to hide the chat button.
+  whatsapp: '919544437950',
+  phone: '+91 95444 37950',
+  phoneHref: 'tel:+919544437950',
   social: {
     youtube: 'https://www.youtube.com/@softdestiny-p2r',
     facebook: 'https://www.facebook.com/profile.php?id=61596414433966',
-    instagram: 'https://www.instagram.com',
+    instagram: 'https://www.instagram.com/softd.estiny/',
   },
   hours: [
     { days: 'Monday – Friday', time: '9:30 AM – 6:30 PM IST' },
