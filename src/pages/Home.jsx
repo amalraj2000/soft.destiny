@@ -15,6 +15,8 @@ import { Link } from 'react-router-dom'
 import ClientStrip from '../components/ClientStrip.jsx'
 import Testimonials from '../components/Testimonials.jsx'
 import FAQ from '../components/FAQ.jsx'
+import LearnTeaser from '../components/LearnTeaser.jsx'
+import BlogTeaser from '../components/BlogTeaser.jsx'
 
 export default function Home() {
   const [active, setActive] = useState(null)
@@ -138,8 +140,10 @@ export default function Home() {
         </div>
       </section>
       <WorkModal work={active} onClose={close} />
+      <LearnTeaser />
       <ClientStrip />
       <Testimonials />
+      <BlogTeaser />
       <FAQ />
       <ContactBanner />
     </div>

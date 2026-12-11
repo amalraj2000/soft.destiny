@@ -54,7 +54,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <p aria-hidden className="footer-word select-none px-4 text-center text-[clamp(3.5rem,17vw,15rem)] font-extrabold leading-[.85] tracking-tighter text-white/[.06]">softDestiny</p>
+      <p aria-hidden className="footer-word select-none px-4 text-center text-[clamp(3.5rem,17vw,15rem)] font-extrabold leading-[.85] tracking-tighter text-white/[.06] before:content-['softDestiny']" />
       <div className="border-t border-white/10 py-5 text-center text-xs">
         © {new Date().getFullYear()} {site.name}. All rights reserved.
       </div>

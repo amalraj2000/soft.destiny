@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { CheckCircle2, Send, AlertCircle } from 'lucide-react'
 import { site } from '../data/site.js'
 import { projectTypes } from '../data/content.js'
@@ -11,7 +12,11 @@ const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY
 const field = 'mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-3 text-base sm:text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
 
 export default function ContactForm() {
-  const [data, setData] = useState(empty)
+  const [params] = useSearchParams()
+  const [data, setData] = useState(() => {
+    const t = params.get('type')
+    return { ...empty, type: projectTypes.includes(t) ? t : empty.type, message: (params.get('msg') || '').slice(0, 500) }
+  })
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -79,7 +84,7 @@ export default function ContactForm() {
         <CheckCircle2 size={48} className="text-emerald-500" />
         <h3 className="mt-4 text-2xl font-bold">Thank you, {data.name.split(' ')[0]}!</h3>
         <p className="mt-2 max-w-sm text-slate-600">{viaEmail ? `Your email app should have opened with your message ready. Press send and it reaches ${site.email}; we reply within one business day.` : 'We have received your enquiry and will get back to you within one business day.'}</p>
-        <button onClick={() => { setData(empty); setSent(false); setViaEmail(false) }} className="mt-6 text-sm font-semibold text-brand-700 hover:underline">Send another enquiry</button>
+        <button onClick={() => { setData({ ...empty }); setSent(false); setViaEmail(false) }} className="mt-6 text-sm font-semibold text-brand-700 hover:underline">Send another enquiry</button>
       </div>
     )
   }

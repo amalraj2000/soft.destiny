@@ -4,15 +4,31 @@ import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 import Lenis from 'lenis'
 import Loader from './Loader.jsx'
+import { setMeta } from '../lib/meta.js'
 import RouteLoader from './RouteLoader.jsx'
 import Cursor from './Cursor.jsx'
 import WhatsAppButton from './WhatsAppButton.jsx'
 import { gsap, ScrollTrigger, reduced, onIntroDone, introIsDone } from '../lib/motion.js'
 import ScrollProgress from './ScrollProgress.jsx'
 
+const PAGE_META = {
+  '/': ['softDestiny | Web Development Company in Kozhikode, Kerala', 'softDestiny builds fast, affordable websites, online stores and web apps for businesses in Kerala. We also offer student internships and academic projects.'],
+  '/about': ['About | softDestiny', 'Learn about softDestiny, a web development company in Kozhikode, Kerala building practical, affordable web solutions.'],
+  '/works': ['Our Works | softDestiny', 'Websites and web apps built and launched by softDestiny.'],
+  '/internships': ['Internships | softDestiny', '1, 2 and 3 month internships in Python Django, MERN stack, Next.js and PHP Laravel at ₹5,000, ₹10,000 and ₹15,000.'],
+  '/projects': ['Academic Projects for College Students | softDestiny', 'Mini and main projects in Python Django, MERN, Next.js and PHP Laravel, delivered online in 1 week with the full idea and an online class.'],
+  '/tools': ['Free Tools | softDestiny', 'Free website cost calculator, word counter, mockup preview, name ideas and password generator.'],
+  '/contact': ['Contact Us | softDestiny', 'Contact softDestiny in Kozhikode, Kerala by phone, WhatsApp, email or the enquiry form.'],
+}
+
 export default function Layout() {
   const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    if (pathname.startsWith('/blog')) return // blog pages set their own title
+    const m = PAGE_META[pathname.replace(/\/$/, '') || '/']
+    if (m) setMeta(m[0], m[1])
+  }, [pathname])
 
   // Smooth, eased scrolling (skipped for users who prefer reduced motion).
   useEffect(() => {

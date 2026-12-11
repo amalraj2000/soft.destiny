@@ -10,12 +10,12 @@ export default function Loader() {
     if (!show) return
     const ctx = gsap.context(() => {
       const n = { v: 0 }
-      gsap.timeline({ onComplete: () => { setTimeout(() => root.current?.remove(), 50); finishIntro() } })
-        .from('.ld-mark', { scale: 0.6, autoAlpha: 0, duration: 0.7, ease: 'back.out(1.7)' })
-        .from('.ld-name > span', { yPercent: 110, duration: 0.7, stagger: 0.08, ease: 'expo.out' }, '-=0.4')
-        .to(n, { v: 100, duration: 1, ease: 'power2.inOut', onUpdate: () => { const c = root.current?.querySelector('.ld-count'); if (c) c.textContent = Math.round(n.v) } }, 0.2)
-        .to('.ld-inner', { autoAlpha: 0, scale: 0.9, duration: 0.45, ease: 'power3.in' }, '+=0.1')
-        .to(root.current, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '-=0.1')
+      gsap.timeline({ onComplete: () => setTimeout(() => root.current?.remove(), 50) })
+        .from('.ld-mark', { scale: 0.6, autoAlpha: 0, duration: 0.45, ease: 'back.out(1.7)' })
+        .from('.ld-name > span', { yPercent: 110, duration: 0.5, stagger: 0.06, ease: 'expo.out' }, '-=0.3')
+        .to(n, { v: 100, duration: 0.7, ease: 'power2.inOut', onUpdate: () => { const c = root.current?.querySelector('.ld-count'); if (c) c.textContent = Math.round(n.v) } }, 0.1)
+        .to('.ld-inner', { autoAlpha: 0, scale: 0.9, duration: 0.25, ease: 'power3.in' }, '+=0.05')
+        .to(root.current, { yPercent: -100, duration: 0.7, ease: 'expo.inOut', onStart: finishIntro }, '-=0.1') // hero starts playing as the curtain lifts
     }, root)
     return () => ctx.revert()
   }, [show])

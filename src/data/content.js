@@ -27,7 +27,7 @@ export const process = [
   { title: 'Launch & support', text: 'Fast deployment, training and ongoing support as your business grows.' },
 ]
 
-export const projectTypes = ['Business website', 'E-commerce store', 'Custom web app', 'Not sure yet']
+export const projectTypes = ['Business website', 'E-commerce store', 'Custom web app', 'Internship', 'Academic project', 'Not sure yet']
 
 export const faqs = [
   { q: 'How long does a website take?', a: 'It depends on the scope. A business website is usually ready much sooner than an online store or a custom web app. We agree a clear timeline with you before any work starts, and we build and deploy quickly.' },
@@ -36,5 +36,7 @@ export const faqs = [
   { q: 'Do you help with domain and hosting?', a: 'Yes. We deploy your site on fast, modern hosting and help you connect your domain, so you do not have to figure out the technical side.' },
   { q: 'Do you offer support after launch?', a: 'Yes. Launch is not the end: we provide training and ongoing support as your business grows, and we can add features whenever you need them.' },
   { q: 'Which technologies do you use?', a: 'React, Next.js, Node.js, Laravel and PHP, chosen to suit your project. You get clean, well-documented code that is easy to maintain.' },
+  { q: 'Do you offer internships?', a: 'Yes. We offer 1, 2 and 3 month internships at ₹5,000, ₹10,000 and ₹15,000 in Python Django, MERN stack, Next.js and PHP Laravel. See the Internships page for details.' },
+  { q: 'Do you provide academic projects for college students?', a: 'Yes. We provide mini projects and main projects in Python Django, MERN stack, Next.js and PHP Laravel. You get the complete project, the full project idea and an online class explaining how it works, delivered online in 1 week. Contact us for a quote.' },
   { q: 'How do I get started?', a: 'Send us a short message through the contact form, or message us on WhatsApp. We reply within one business day with next steps.' },
 ]

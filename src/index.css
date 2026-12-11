@@ -123,9 +123,12 @@ html.lenis, html.lenis body { height: auto; }
 .wm > .w { display: inline-block; will-change: transform; }
 
 /* ---- Scroll-scrubbed statement: each word blends muted -> final as --p goes 0 -> 1 ---- */
-.sw-text { --sw-muted: #e6d8e1; --sw-final: #2b1426; }
-.dark .sw-text { --sw-muted: #4a2f44; --sw-final: #f4eef2; }
+.sw-text { --sw-muted: #9d8397; --sw-final: #2b1426; }
+.dark .sw-text { --sw-muted: #7f6679; --sw-final: #f4eef2; }
+.sw-text { color: var(--sw-final); }
 .sw-text em { font-style: normal; }
+.sw-text em { color: var(--color-brand-600); }
+.dark .sw-text em { color: #dbff3b; }
 .sw-text em .sw { --sw-final: var(--color-brand-600); }
 .dark .sw-text em .sw { --sw-final: #dbff3b; }
 .sw { --p: 0; color: color-mix(in oklab, var(--sw-final) calc(var(--p) * 100%), var(--sw-muted)); }

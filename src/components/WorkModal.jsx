@@ -57,7 +57,7 @@ export default function WorkModal({ work, onClose }) {
 
           <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-slate-900">Highlights</h3>
           <ul className="mt-2 space-y-2">
-            {work.highlights.map((h) => <li key={h} className="flex gap-2 text-sm"><Check size={18} className="mt-0.5 shrink-0 text-sky-500" />{h}</li>)}
+            {work.highlights.map((h) => <li key={h} className="flex gap-2 text-sm"><Check size={18} className="mt-0.5 shrink-0 text-brand-600" />{h}</li>)}
           </ul>
 
           <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-slate-900">Outcome</h3>

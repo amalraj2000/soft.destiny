@@ -20,10 +20,15 @@ export const site = {
   ],
 }
 
+export const waLink = (msg) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`
+
 export const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/works', label: 'Our Works' },
+  { to: '/internships', label: 'Internships' },
+  { to: '/projects', label: 'Student Projects' },
   { to: '/tools', label: 'Free Tools' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact Us' },
 ]

@@ -42,13 +42,13 @@ export default function Navbar() {
     <header className={`sticky top-0 z-40 border-b bg-deep transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${hidden && !open ? '-translate-y-full' : ''} ${scrolled ? 'border-white/10 shadow-[0_8px_24px_-16px_#140812]' : 'border-transparent'}`}>
       <div className={`mx-auto flex max-w-6xl 2xl:max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 ${scrolled ? 'h-14' : 'h-16'}`}>
         <Logo />
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
           {navLinks.map((l) => <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkCls}>{l.label}</NavLink>)}
         </nav>
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <div className="hidden md:block"><Button to="/contact" variant="lime">Contact Us</Button></div>
-          <button className="rounded-md p-2 text-white md:hidden" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>
+          <div className="hidden xl:block"><Button to="/contact" variant="lime">Contact Us</Button></div>
+          <button className="rounded-md p-2 text-white xl:hidden" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>
             <Menu size={24} />
           </button>
         </div>
@@ -58,7 +58,7 @@ export default function Navbar() {
       {createPortal(
         <>
       {/* Mobile drawer */}
-      <div className={`fixed inset-0 z-[80] transition-[visibility] duration-300 md:hidden ${open ? 'visible' : 'invisible pointer-events-none'}`} aria-hidden={!open}>
+      <div className={`fixed inset-0 z-[80] transition-[visibility] duration-300 xl:hidden ${open ? 'visible' : 'invisible pointer-events-none'}`} aria-hidden={!open}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-black/60 transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`} />
         <aside data-lenis-prevent className={`absolute right-0 top-0 flex h-dvh w-72 max-w-[85%] flex-col overflow-y-auto bg-deep p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-xl transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'}`}>
           <div className="mb-6 flex items-center justify-between">
