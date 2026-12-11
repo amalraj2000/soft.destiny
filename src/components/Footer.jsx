@@ -1,4 +1,6 @@
+import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { gsap, reduced } from '../lib/motion.js'
 import { MapPin, Mail } from 'lucide-react'
 import Logo from './Logo.jsx'
 import { site, navLinks } from '../data/site.js'
@@ -10,8 +12,16 @@ const icons = {
 }
 
 export default function Footer() {
+  const root = useRef(null)
+  useLayoutEffect(() => {
+    if (reduced()) return
+    const ctx = gsap.context(() => {
+      gsap.from('.footer-word', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom bottom', scrub: true } })
+    }, root)
+    return () => ctx.revert()
+  }, [])
   return (
-    <footer className="bg-slate-950 text-slate-400">
+    <footer ref={root} className="overflow-hidden bg-slate-950 text-slate-400">
       <div className="mx-auto grid max-w-6xl 2xl:max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 sm:py-14 lg:grid-cols-3">
         <div>
           <Logo light />
@@ -43,6 +53,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <p aria-hidden className="footer-word select-none px-4 text-center text-[clamp(3.5rem,17vw,15rem)] font-extrabold leading-[.85] tracking-tighter text-white/[.06]">softDestiny</p>
       <div className="border-t border-white/10 py-5 text-center text-xs">
         © {new Date().getFullYear()} {site.name}. All rights reserved.
       </div>

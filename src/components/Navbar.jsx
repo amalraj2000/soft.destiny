@@ -13,11 +13,19 @@ const linkCls = ({ isActive }) =>
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const { pathname } = useLocation()
 
   useEffect(() => { setOpen(false) }, [pathname])
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 12)
+    let last = window.scrollY
+    const on = () => {
+      const y = window.scrollY
+      setScrolled(y > 12)
+      if (y > 400 && y > last + 4) setHidden(true)
+      else if (y < last - 4 || y < 400) setHidden(false)
+      last = y
+    }
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
@@ -31,7 +39,7 @@ export default function Navbar() {
 
   return (
     <>
-    <header className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-all duration-300 ${scrolled ? 'border-slate-200 bg-white/90 shadow-md shadow-slate-900/5' : 'border-transparent bg-white/60'}`}>
+    <header className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-[transform,background-color,box-shadow,border-color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${hidden && !open ? '-translate-y-full' : ''} ${scrolled ? 'border-slate-200 bg-white/90 shadow-md shadow-slate-900/5' : 'border-transparent bg-white/60'}`}>
       <div className={`mx-auto flex max-w-6xl 2xl:max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 ${scrolled ? 'h-14' : 'h-16'}`}>
         <Logo />
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
