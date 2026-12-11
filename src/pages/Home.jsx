@@ -106,7 +106,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl 2xl:max-w-7xl px-4 sm:px-6">
           <SectionHeading eyebrow="Our works" title="Our latest work" text="Real projects we have built and launched." />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((w) => <div key={w.id} data-card className="flex"><WorkCard work={w} onOpen={setActive} /></div>)}
+            {featured.map((w) => <div key={w.id} data-card className="flex"><WorkCard work={w} onOpen={setActive} showMedia={false} /></div>)}
           </div>
           <Reveal className="mt-10 text-center">
             <Link to="/works" className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline">See all projects <ArrowRight size={16} /></Link>
