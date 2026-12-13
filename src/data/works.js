@@ -1,6 +1,35 @@
 // Add a new project by appending an object — cards and the detail modal update automatically.
 export const works = [
   {
+    id: 'betterland-builders',
+    title: 'Betterland Builders LLP',
+    type: 'Construction company website',
+    url: 'https://betterlandbuildersllp.vercel.app/',
+    summary: 'Website for a Kozhikode building and renovation contractor — services, selected government projects and company track record.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    image: '/works/betterland/logo.svg',
+    imageShape: 'square',
+    gradient: 'from-amber-50 to-slate-100',
+    screens: {
+      mobile: [
+        { src: '/works/betterland/m-home.webp', caption: 'Home' },
+        { src: '/works/betterland/m-projects.webp', caption: 'Projects' },
+      ],
+      desktop: [
+        { src: '/works/betterland/d-home.webp', caption: 'Home' },
+        { src: '/works/betterland/d-projects.webp', caption: 'Selected projects' },
+      ],
+    },
+    highlights: [
+      'Clear company story with key numbers up front',
+      'Services grid covering construction, renovation, finishing and more',
+      'Selected projects section with client departments',
+      'Fast, lightweight pages deployed on Vercel',
+    ],
+    challenge: 'Show a government building contractor as established and trustworthy, with its work easy to scan.',
+    outcome: 'A live company website that presents services and past projects clearly.',
+  },
+  {
     id: 'sahadevan-and-sons',
     title: 'Sahadevan & Sons',
     type: 'Grocery store website with WhatsApp ordering',
