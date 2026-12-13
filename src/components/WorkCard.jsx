@@ -14,7 +14,8 @@ export default function WorkCard({ work, onOpen, showMedia = true }) {
           <h3 className="pr-8 text-3xl font-black leading-none">{work.title}</h3>
           <ArrowUpRight size={20} className="absolute right-5 top-5 text-brand-600 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </>}
-        <p className={`${showMedia ? '' : 'mt-3 '}font-mono text-[11px] font-medium uppercase tracking-[.14em] text-brand-600`}>{work.type}</p>
+        {showMedia && <h3 className="text-xl font-black leading-tight">{work.title}</h3>}
+        <p className={`${showMedia ? 'mt-1 ' : 'mt-3 '}font-mono text-[11px] font-medium uppercase tracking-[.14em] text-brand-600`}>{work.type}</p>
         <p className="mt-2 flex-1 text-sm text-slate-600">{work.summary}</p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {work.tech.map((t) => <li key={t} className="rounded-sm bg-tint px-2 py-1 font-mono text-[11px] text-plum">{t}</li>)}

@@ -21,7 +21,7 @@ import BlogTeaser from '../components/BlogTeaser.jsx'
 export default function Home() {
   const [active, setActive] = useState(null)
   const close = useCallback(() => setActive(null), [])
-  const featured = works
+  const featured = works.slice(0, 6)
   const root = useRef(null)
 
   useLayoutEffect(() => {
